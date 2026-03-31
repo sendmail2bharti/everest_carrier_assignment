@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.35026.233
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "carriercostestimation", "carriercostestimation.csproj", "{D9756396-17D7-4B5E-9F4E-7F8059EDA0AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "carriercostestimationtest", "..\carriercostestimationtest\carriercostestimationtest.csproj", "{DD164DAB-0A33-40D6-9BF4-8E0C1ADD4C1B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Resource", "Resource", "{1565DD3F-045D-4CCF-9F49-48B986277920}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D9756396-17D7-4B5E-9F4E-7F8059EDA0AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9756396-17D7-4B5E-9F4E-7F8059EDA0AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9756396-17D7-4B5E-9F4E-7F8059EDA0AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9756396-17D7-4B5E-9F4E-7F8059EDA0AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD164DAB-0A33-40D6-9BF4-8E0C1ADD4C1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD164DAB-0A33-40D6-9BF4-8E0C1ADD4C1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD164DAB-0A33-40D6-9BF4-8E0C1ADD4C1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD164DAB-0A33-40D6-9BF4-8E0C1ADD4C1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {17BF6CA1-5EED-495E-9549-DC868C779F52}
+	EndGlobalSection
+EndGlobal
