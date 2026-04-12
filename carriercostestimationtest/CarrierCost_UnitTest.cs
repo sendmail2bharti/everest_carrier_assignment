@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using carriercostestimation;
+using carriercostestimation.Domain;
+using carriercostestimation.Domain.Entities;
 
 namespace carriercostestimationtest
 {
@@ -8,58 +10,73 @@ namespace carriercostestimationtest
     public class CarrierCost_UnitTest
     {
         [TestMethod]
-        public void TestStandardCarrier()
+        public void TestStandardCarrierService()
         {
-            ICarrier carrier = CarrierFactory.CreateCarrier("standard");
-            double cost = carrier.CalculateCost(10, 100);
-            Assert.AreEqual(5.0 + 10 * 0.5 + 100 * 0.05, cost);
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.Standard, new Package(10, 100));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            CostEstimationResult result = service.EstimateCost(request);
+            Assert.AreEqual(5.0 + 10 * 0.5 + 100 * 0.05, result.ShippingCost.Cost);
         }
 
         [TestMethod]
-        public void TestExpressCarrier()
+        public void TestExpressCarrierService()
         {
-            ICarrier carrier = CarrierFactory.CreateCarrier("express");
-            double cost = carrier.CalculateCost(10, 100);
-            Assert.AreEqual(10.0 + 10 * 1.0 + 100 * 0.1, cost);
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.Express, new Package(10, 100));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            CostEstimationResult result = service.EstimateCost(request);
+            Assert.AreEqual(10.0 + 10 * 1.0 + 100 * 0.1, result.ShippingCost.Cost);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
-        public void TestInvalidCarrier()
+        public void TestInvalidCarrierService()
         {
-            CarrierFactory.CreateCarrier("invalid");
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.FromString("invalid"), new Package(10, 100));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            service.EstimateCost(request);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void TestStandardCarrierInvalidWeight()
         {
-            ICarrier carrier = CarrierFactory.CreateCarrier("standard");
-            carrier.CalculateCost(-1, 100);
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.Standard, new Package(-1, 100));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            service.EstimateCost(request);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void TestStandardCarrierInvalidDistance()
         {
-            ICarrier carrier = CarrierFactory.CreateCarrier("standard");
-            carrier.CalculateCost(10, -1);
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.Standard, new Package(10, -1));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            service.EstimateCost(request);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void TestExpressCarrierInvalidWeight()
         {
-            ICarrier carrier = CarrierFactory.CreateCarrier("express");
-            carrier.CalculateCost(0, 100);
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.Express, new Package(0, 100));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            service.EstimateCost(request);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void TestExpressCarrierInvalidDistance()
         {
-            ICarrier carrier = CarrierFactory.CreateCarrier("express");
-            carrier.CalculateCost(10, 0);
+            IShippingCostService service = new ShippingCostService(new CarrierFactory());
+            var shipment = new Shipment(CarrierType.Express, new Package(10, 0));
+            var request = new CostEstimationRequest { Shipment = shipment };
+            service.EstimateCost(request);
         }
     }
 }
