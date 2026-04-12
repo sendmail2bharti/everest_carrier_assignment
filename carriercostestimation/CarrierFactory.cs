@@ -1,19 +1,25 @@
 using System;
+using carriercostestimation.Domain.Entities;
 
 namespace carriercostestimation
 {
-    public class CarrierFactory
+    public class CarrierFactory : ICarrierFactory
     {
-        public static ICarrier CreateCarrier(string type)
+        public ICarrier CreateCarrier(CarrierType carrierType)
         {
-            switch (type.ToLower())
+            if (carrierType == null)
+            {
+                throw new ArgumentNullException("carrierType");
+            }
+
+            switch (carrierType.Name.ToLower())
             {
                 case "standard":
                     return new StandardCarrier();
                 case "express":
                     return new ExpressCarrier();
                 default:
-                    throw new ArgumentException("Unknown carrier type");
+                    throw new ArgumentException("Unknown carrier type", "carrierType");
             }
         }
     }
