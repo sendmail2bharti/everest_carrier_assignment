@@ -48,6 +48,15 @@
     <Compile Include="StandardCarrier.cs" />
     <Compile Include="ExpressCarrier.cs" />
     <Compile Include="CarrierFactory.cs" />
+    <Compile Include="Domain\Factories\ICarrierFactory.cs" />
+    <Compile Include="Domain\Entities\CarrierType.cs" />
+    <Compile Include="Domain\Entities\Package.cs" />
+    <Compile Include="Domain\Entities\Shipment.cs" />
+    <Compile Include="Domain\Entities\ShippingCost.cs" />
+    <Compile Include="Domain\Requests\CostEstimationRequest.cs" />
+    <Compile Include="Domain\Responses\CostEstimationResult.cs" />
+    <Compile Include="Domain\Services\IShippingCostService.cs" />
+    <Compile Include="Domain\Services\ShippingCostService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
