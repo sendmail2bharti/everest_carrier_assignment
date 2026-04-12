@@ -1,0 +1,48 @@
+# Build outputs
+bin/
+obj/
+
+# Test results
+TestResults/
+
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.vcxproj.user
+*.userosscache
+*.sln.docstates
+*.dbmdl
+*.pdb
+*.ipch/
+*.aps
+*.ncb
+*.cache
+*.log
+*.vspscc
+*.vsscc
+
+# NuGet packages
+packages/
+
+# JetBrains Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# SQLite / IDE server files
+*.db
+*.db-shm
+*.db-wal
+storage.ide-shm
+storage.ide-wal
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.~*
