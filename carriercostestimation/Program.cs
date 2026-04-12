@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
+using carriercostestimation.Domain;
+using carriercostestimation.Domain.Entities;
 
 namespace carriercostestimation
 {
@@ -31,9 +29,14 @@ namespace carriercostestimation
             }
             try
             {
-                ICarrier carrier = CarrierFactory.CreateCarrier(type);
-                double cost = carrier.CalculateCost(weight, distance);
-                Console.WriteLine($"Estimated cost: ${cost:F2}");
+                IShippingCostService shippingService = new ShippingCostService(new CarrierFactory());
+                var shipment = new Shipment(CarrierType.FromString(type), new Package(weight, distance));
+                var request = new CostEstimationRequest
+                {
+                    Shipment = shipment
+                };
+                CostEstimationResult result = shippingService.EstimateCost(request);
+                Console.WriteLine("Estimated cost: ${0:F2}", result.ShippingCost.Cost);
             }
             catch (ArgumentException ex)
             {
